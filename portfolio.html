@@ -1,0 +1,4204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mandar Salunkhe — Full-Stack Developer & AI/ML Enthusiast</title>
+
+  <meta
+    name="description"
+    content="Portfolio of Mandar Salunkhe, a Computer Science Engineering student building full-stack, AI/ML, cloud and software projects."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* =========================================================
+       ROOT
+    ========================================================= */
+
+    :root {
+      --bg: #07070d;
+      --bg-soft: #0c0c15;
+      --card: #11111d;
+      --card-hover: #161625;
+
+      --text: #f4f4f7;
+      --muted: #989aac;
+      --dim: #62657a;
+
+      --purple: #8b5cf6;
+      --purple-light: #a78bfa;
+      --blue: #3b82f6;
+
+      --border: rgba(255,255,255,.09);
+      --border-hover: rgba(139,92,246,.45);
+
+      --gradient:
+        linear-gradient(
+          135deg,
+          #8b5cf6,
+          #3b82f6
+        );
+
+      --gradient-soft:
+        linear-gradient(
+          135deg,
+          rgba(139,92,246,.15),
+          rgba(59,130,246,.10)
+        );
+
+      --shadow:
+        0 25px 70px rgba(0,0,0,.35);
+
+      --radius: 18px;
+
+      --display: "Space Grotesk", sans-serif;
+      --body: "Inter", sans-serif;
+      --mono: "JetBrains Mono", monospace;
+
+      --max: 1180px;
+      --nav: 76px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f6fb;
+      --bg-soft: #ffffff;
+      --card: #ffffff;
+      --card-hover: #fbfaff;
+
+      --text: #151521;
+      --muted: #595b6d;
+      --dim: #888a9d;
+
+      --purple: #7c3aed;
+      --purple-light: #6d28d9;
+      --blue: #2563eb;
+
+      --border: rgba(20,20,35,.09);
+      --border-hover: rgba(124,58,237,.38);
+
+      --gradient:
+        linear-gradient(
+          135deg,
+          #7c3aed,
+          #2563eb
+        );
+
+      --gradient-soft:
+        linear-gradient(
+          135deg,
+          rgba(124,58,237,.09),
+          rgba(37,99,235,.08)
+        );
+
+      --shadow:
+        0 25px 70px rgba(20,20,45,.10);
+    }
+
+
+    /* =========================================================
+       RESET
+    ========================================================= */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition:
+        background .4s ease,
+        color .4s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: rgba(139,92,246,.3);
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 56px));
+      margin: auto;
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 120px 0;
+    }
+
+
+    /* =========================================================
+       BACKGROUND
+    ========================================================= */
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .45;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .025;
+
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+
+    /* =========================================================
+       CURSOR
+    ========================================================= */
+
+    #cursor-dot,
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+
+      pointer-events: none;
+      z-index: 9999;
+
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+    }
+
+    #cursor-dot {
+      width: 6px;
+      height: 6px;
+
+      background: var(--purple-light);
+
+      box-shadow:
+        0 0 12px var(--purple-light);
+    }
+
+    #cursor-ring {
+      width: 34px;
+      height: 34px;
+
+      border: 1px solid rgba(139,92,246,.55);
+
+      transition:
+        width .25s ease,
+        height .25s ease,
+        background .25s ease,
+        border-color .25s ease;
+    }
+
+    #cursor-ring.hovering {
+      width: 56px;
+      height: 56px;
+
+      background: rgba(139,92,246,.08);
+      border-color: var(--purple-light);
+    }
+
+    @media (hover:none), (pointer:coarse) {
+      #cursor-dot,
+      #cursor-ring {
+        display: none;
+      }
+    }
+
+
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
+
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+
+      height: var(--nav);
+
+      z-index: 1000;
+
+      display: flex;
+      align-items: center;
+
+      border-bottom: 1px solid transparent;
+
+      transition:
+        background .3s ease,
+        border-color .3s ease,
+        backdrop-filter .3s ease;
+    }
+
+    #navbar.scrolled {
+      background: color-mix(
+        in srgb,
+        var(--bg) 75%,
+        transparent
+      );
+
+      backdrop-filter: blur(18px);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-inner {
+      width: min(var(--max), calc(100% - 56px));
+      margin: auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+
+      border-radius: 50%;
+
+      background: var(--gradient);
+
+      box-shadow:
+        0 0 14px rgba(139,92,246,.8);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav-links a {
+      position: relative;
+
+      color: var(--muted);
+      font-size: 14px;
+
+      transition: color .25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+      bottom: -6px;
+
+      width: 0;
+      height: 1px;
+
+      background: var(--gradient);
+
+      transition: width .3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: var(--card);
+      border: 1px solid var(--border);
+
+      color: var(--muted);
+
+      transition: .25s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139,92,246,.15);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .hamburger {
+      display: none;
+
+      width: 38px;
+      height: 38px;
+
+      border-radius: 50%;
+
+      background: var(--card);
+      border: 1px solid var(--border);
+
+      color: var(--text);
+    }
+
+    .mobile-menu {
+      position: fixed;
+
+      top: var(--nav);
+      left: 0;
+      right: 0;
+
+      padding: 18px 28px 25px;
+
+      display: flex;
+      flex-direction: column;
+
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+
+      opacity: 0;
+      transform: translateY(-15px);
+      pointer-events: none;
+
+      transition: .3s ease;
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mobile-menu a {
+      padding: 13px 0;
+
+      color: var(--muted);
+
+      border-bottom: 1px solid var(--border);
+    }
+
+
+    /* =========================================================
+       TYPOGRAPHY
+    ========================================================= */
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      color: var(--text);
+      letter-spacing: -.025em;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      margin-bottom: 18px;
+
+      color: var(--purple-light);
+
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .eyebrow::before {
+      content: "";
+
+      width: 22px;
+      height: 1px;
+
+      background: var(--purple-light);
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 44px);
+      margin-bottom: 15px;
+    }
+
+    .section-sub {
+      max-width: 600px;
+
+      color: var(--muted);
+      font-size: 16px;
+
+      margin-bottom: 50px;
+    }
+
+
+    /* =========================================================
+       REVEAL
+    ========================================================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+
+      transition:
+        opacity .7s cubic-bezier(.22,1,.36,1),
+        transform .7s cubic-bezier(.22,1,.36,1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      * {
+        animation-duration: .001ms !important;
+        transition-duration: .001ms !important;
+      }
+    }
+
+
+    /* =========================================================
+       BUTTONS
+    ========================================================= */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+
+      padding: 13px 25px;
+
+      border-radius: 999px;
+
+      font-size: 14px;
+      font-weight: 600;
+
+      border: 1px solid transparent;
+
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--gradient);
+
+      box-shadow:
+        0 8px 28px rgba(139,92,246,.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 14px 40px rgba(139,92,246,.4);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 35px rgba(139,92,246,.12);
+    }
+
+    .btn-sm {
+      padding: 9px 17px;
+      font-size: 13px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    #hero {
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+
+      padding-top: calc(var(--nav) + 40px);
+    }
+
+    .hero-grid {
+      display: grid;
+
+      grid-template-columns: 1.1fr .9fr;
+
+      gap: 70px;
+
+      align-items: center;
+    }
+
+    .hero-name {
+      font-size: clamp(44px, 7vw, 78px);
+
+      line-height: 1;
+
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-role {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+
+      color: var(--muted);
+
+      font-family: var(--mono);
+      font-size: 14px;
+
+      margin-bottom: 22px;
+    }
+
+    .separator {
+      color: var(--purple-light);
+    }
+
+    .hero-tagline {
+      max-width: 540px;
+
+      color: var(--muted);
+
+      font-size: clamp(16px, 2vw, 19px);
+
+      margin-bottom: 36px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+
+      margin-bottom: 30px;
+    }
+
+    .hero-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+
+    /* =========================================================
+       HERO TERMINAL
+    ========================================================= */
+
+    .terminal {
+      position: relative;
+
+      overflow: hidden;
+
+      padding: 24px;
+
+      border-radius: var(--radius);
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      box-shadow: var(--shadow);
+    }
+
+    .terminal::before {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      background: var(--gradient-soft);
+
+      opacity: .45;
+
+      pointer-events: none;
+    }
+
+    .terminal > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .terminal-header {
+      display: flex;
+      gap: 7px;
+
+      margin-bottom: 25px;
+    }
+
+    .terminal-header span {
+      width: 9px;
+      height: 9px;
+
+      border-radius: 50%;
+
+      background: var(--border-hover);
+    }
+
+    .terminal-line {
+      display: flex;
+      gap: 9px;
+
+      margin-bottom: 10px;
+
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .terminal-prompt {
+      color: var(--purple-light);
+    }
+
+    .terminal-value {
+      color: var(--text);
+    }
+
+    #typing::after {
+      content: "▌";
+
+      color: var(--purple-light);
+
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+
+    /* =========================================================
+       ABOUT
+    ========================================================= */
+
+    .about-grid {
+      display: grid;
+
+      grid-template-columns: 1.1fr .9fr;
+
+      gap: 70px;
+
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+
+      font-size: 16px;
+
+      margin-bottom: 18px;
+
+      max-width: 600px;
+    }
+
+    .info-grid {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 15px;
+    }
+
+    .info-card {
+      padding: 22px;
+
+      border-radius: 14px;
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      transition: .3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+
+      border-color: var(--border-hover);
+
+      box-shadow:
+        0 20px 45px rgba(139,92,246,.12);
+    }
+
+    .info-label {
+      margin-bottom: 7px;
+
+      color: var(--purple-light);
+
+      font-family: var(--mono);
+      font-size: 11px;
+
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .info-value {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+
+    /* =========================================================
+       SKILLS
+    ========================================================= */
+
+    .skills-grid {
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 26px;
+
+      border-radius: var(--radius);
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      transition: .3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+
+      border-color: var(--border-hover);
+
+      box-shadow:
+        0 20px 50px rgba(139,92,246,.12);
+    }
+
+    .skill-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      margin-bottom: 17px;
+
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .skill-icon {
+      width: 9px;
+      height: 9px;
+
+      background: var(--gradient);
+
+      transform: rotate(45deg);
+
+      border-radius: 2px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+
+      border-radius: 8px;
+
+      background: var(--bg-soft);
+
+      border: 1px solid var(--border);
+
+      color: var(--muted);
+
+      font-family: var(--mono);
+      font-size: 11.5px;
+
+      transition: .25s ease;
+    }
+
+    .tag:hover {
+      color: var(--text);
+
+      border-color: var(--border-hover);
+
+      transform: translateY(-2px);
+    }
+
+
+    /* =========================================================
+       PROJECTS
+    ========================================================= */
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+
+      margin-bottom: 38px;
+    }
+
+    .filter-btn {
+      padding: 9px 17px;
+
+      border-radius: 999px;
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      color: var(--muted);
+
+      font-family: var(--mono);
+      font-size: 12px;
+
+      transition: .25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--gradient);
+      color: white;
+
+      border-color: transparent;
+    }
+
+    .projects-grid {
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 24px;
+    }
+
+    .project-card {
+      position: relative;
+
+      overflow: hidden;
+
+      display: flex;
+      flex-direction: column;
+
+      border-radius: var(--radius);
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      transition:
+        transform .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+
+      border-color: var(--border-hover);
+
+      box-shadow:
+        0 28px 65px rgba(0,0,0,.35),
+        0 0 35px rgba(139,92,246,.1);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+
+    /* =========================================================
+       PROJECT VISUAL
+    ========================================================= */
+
+    .project-visual {
+      position: relative;
+
+      height: 180px;
+
+      overflow: hidden;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background:
+        radial-gradient(
+          circle at 20% 20%,
+          rgba(139,92,246,.28),
+          transparent 45%
+        ),
+        radial-gradient(
+          circle at 80% 80%,
+          rgba(59,130,246,.25),
+          transparent 45%
+        ),
+        var(--bg-soft);
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-grid {
+      position: absolute;
+      inset: 0;
+
+      background-image:
+        linear-gradient(
+          var(--border) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          var(--border) 1px,
+          transparent 1px
+        );
+
+      background-size: 30px 30px;
+
+      mask-image:
+        linear-gradient(
+          to bottom,
+          black,
+          transparent
+        );
+
+      animation: gridMove 10s linear infinite;
+    }
+
+    @keyframes gridMove {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(30px);
+      }
+    }
+
+    .project-orb {
+      position: absolute;
+
+      width: 150px;
+      height: 150px;
+
+      border-radius: 50%;
+
+      border: 1px solid rgba(167,139,250,.22);
+
+      box-shadow:
+        0 0 70px rgba(139,92,246,.15);
+
+      animation: orbFloat 4s ease-in-out infinite;
+    }
+
+    .project-orb::before,
+    .project-orb::after {
+      content: "";
+
+      position: absolute;
+
+      inset: 18px;
+
+      border-radius: 50%;
+
+      border: 1px dashed rgba(167,139,250,.2);
+    }
+
+    .project-orb::after {
+      inset: 40px;
+
+      border-style: solid;
+    }
+
+    @keyframes orbFloat {
+      0%,100% {
+        transform: scale(1) rotate(0deg);
+      }
+
+      50% {
+        transform: scale(1.08) rotate(15deg);
+      }
+    }
+
+    .project-icon {
+      position: relative;
+      z-index: 4;
+
+      width: 55px;
+      height: 55px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 16px;
+
+      background: rgba(255,255,255,.045);
+
+      border: 1px solid rgba(167,139,250,.35);
+
+      color: var(--purple-light);
+
+      box-shadow:
+        0 0 35px rgba(139,92,246,.18);
+
+      transition: .4s ease;
+    }
+
+    .project-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .project-card:hover .project-icon {
+      transform:
+        scale(1.12)
+        rotate(-4deg);
+
+      box-shadow:
+        0 0 45px rgba(139,92,246,.35);
+    }
+
+    .project-code {
+      position: absolute;
+
+      right: 16px;
+      top: 14px;
+
+      padding: 5px 9px;
+
+      border-radius: 7px;
+
+      background: rgba(0,0,0,.25);
+
+      border: 1px solid var(--border);
+
+      color: var(--muted);
+
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+
+    .project-scan {
+      position: absolute;
+
+      left: 0;
+      right: 0;
+
+      height: 1px;
+
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          var(--purple-light),
+          transparent
+        );
+
+      opacity: .45;
+
+      animation: scan 3.5s linear infinite;
+    }
+
+    @keyframes scan {
+      from {
+        top: -10%;
+      }
+
+      to {
+        top: 110%;
+      }
+    }
+
+    .project-body {
+      display: flex;
+      flex-direction: column;
+
+      flex: 1;
+
+      padding: 25px;
+
+      gap: 12px;
+    }
+
+    .project-body h3 {
+      font-size: 20px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+
+      font-size: 14px;
+
+      flex: 1;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+
+      margin-top: 8px;
+    }
+
+
+    /* =========================================================
+       GITHUB
+    ========================================================= */
+
+    .github-panel {
+      position: relative;
+
+      overflow: hidden;
+
+      padding: 65px 40px;
+
+      text-align: center;
+
+      border-radius: 25px;
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+    }
+
+    .github-panel::before {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      background: var(--gradient-soft);
+
+      opacity: .65;
+    }
+
+    .github-panel > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .github-panel h2 {
+      font-size: clamp(28px, 4vw, 40px);
+
+      margin-bottom: 14px;
+    }
+
+    .github-panel p {
+      max-width: 520px;
+
+      margin: 0 auto 30px;
+
+      color: var(--muted);
+    }
+
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+
+    .contact-grid {
+      display: grid;
+
+      grid-template-columns: .85fr 1.15fr;
+
+      gap: 65px;
+    }
+
+    .contact-info {
+      margin-top: 15px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+
+      padding: 16px 0;
+
+      border-bottom: 1px solid var(--border);
+
+      transition: .25s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateX(5px);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 11px;
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      color: var(--purple-light);
+    }
+
+    .contact-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .contact-label {
+      display: block;
+
+      color: var(--dim);
+
+      font-family: var(--mono);
+      font-size: 10px;
+
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .contact-value {
+      color: var(--text);
+
+      font-size: 14px;
+    }
+
+
+    /* FORM */
+
+    .contact-form {
+      padding: 30px;
+
+      border-radius: var(--radius);
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+
+      margin-bottom: 8px;
+
+      color: var(--muted);
+
+      font-family: var(--mono);
+      font-size: 11px;
+
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+
+      padding: 14px 15px;
+
+      border-radius: 10px;
+
+      background: var(--bg-soft);
+
+      border: 1px solid var(--border);
+
+      color: var(--text);
+
+      font-family: var(--body);
+      font-size: 14px;
+
+      outline: none;
+
+      transition: .25s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--border-hover);
+
+      box-shadow:
+        0 0 0 3px rgba(139,92,246,.1);
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+
+      resize: vertical;
+    }
+
+    .form-error {
+      min-height: 17px;
+
+      margin-top: 5px;
+
+      color: #f87171;
+
+      font-size: 12px;
+    }
+
+    .form-message {
+      display: none;
+
+      align-items: center;
+      gap: 10px;
+
+      margin-top: 18px;
+
+      padding: 13px 15px;
+
+      border-radius: 10px;
+
+      font-size: 13px;
+    }
+
+    .form-message.show {
+      display: flex;
+    }
+
+    .form-message.success {
+      color: #86efac;
+
+      background: rgba(34,197,94,.08);
+
+      border: 1px solid rgba(34,197,94,.25);
+    }
+
+    .form-message.error {
+      color: #fca5a5;
+
+      background: rgba(239,68,68,.08);
+
+      border: 1px solid rgba(239,68,68,.25);
+    }
+
+    .form-message svg {
+      width: 18px;
+      height: 18px;
+
+      flex-shrink: 0;
+    }
+
+    .sending {
+      opacity: .7;
+
+      pointer-events: none;
+    }
+
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    footer {
+      position: relative;
+      z-index: 2;
+
+      padding: 45px 0;
+
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 20px;
+    }
+
+    .footer-text {
+      color: var(--dim);
+
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 9px;
+    }
+
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media (max-width: 960px) {
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 50px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+
+      :root {
+        --nav: 68px;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      .wrap,
+      .nav-inner {
+        width: min(100% - 36px, var(--max));
+      }
+
+      .hero-name {
+        font-size: clamp(42px, 14vw, 65px);
+      }
+
+      .skills-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .github-panel {
+        padding: 45px 22px;
+      }
+
+      .contact-form {
+        padding: 22px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="grain"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- CUSTOM CURSOR -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+
+  <!-- =========================================================
+       NAVBAR
+  ========================================================= -->
+
+  <header id="navbar">
+
+    <div class="nav-inner">
+
+      <a href="#hero" class="logo">
+        <span class="logo-dot"></span>
+        Mandar<span style="color:var(--muted)">.dev</span>
+      </a>
+
+      <nav class="nav-links">
+
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#github" class="nav-link">GitHub</a>
+        <a href="#contact" class="nav-link">Contact</a>
+
+      </nav>
+
+
+      <div class="nav-actions">
+
+        <!-- THEME -->
+        <button
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Switch theme"
+        >
+          <svg
+            id="theme-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          ></svg>
+        </button>
+
+
+        <!-- GITHUB -->
+        <a
+          class="icon-btn"
+          href="https://github.com/mandarsalunkhe24"
+          target="_blank"
+          rel="noopener"
+          aria-label="GitHub"
+          data-magnetic
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .5C5.7.5.8 5.4.8 11.7c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.6v-2.2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.6.1-.6 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1.9-.2 1.8-.3 2.7-.3.9 0 1.9.1 2.7.3 2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.5-1.5 7.7-5.7 7.7-10.7C23.2 5.4 18.3.5 12 .5z"/>
+          </svg>
+        </a>
+
+
+        <!-- MOBILE -->
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- MOBILE MENU -->
+
+    <div class="mobile-menu" id="mobile-menu">
+
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#github">GitHub</a>
+      <a href="#contact">Contact</a>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- =========================================================
+       HERO
+  ========================================================= -->
+
+  <section id="hero">
+
+    <div class="wrap hero-grid">
+
+      <div>
+
+        <div class="eyebrow reveal">
+          // whoami
+        </div>
+
+
+        <h1 class="hero-name reveal">
+          MANDAR<br>
+          <span class="gradient-text">SALUNKHE</span>
+        </h1>
+
+
+        <div class="hero-role reveal">
+
+          <span>CSE Student</span>
+
+          <span class="separator">·</span>
+
+          <span>Full-Stack Developer</span>
+
+          <span class="separator">·</span>
+
+          <span>AI/ML Enthusiast</span>
+
+        </div>
+
+
+        <p class="hero-tagline reveal">
+          Building intelligent products where code meets creativity.
+        </p>
+
+
+        <div class="hero-buttons reveal">
+
+          <a
+            href="#projects"
+            class="btn btn-primary"
+            data-magnetic
+          >
+            View Projects
+          </a>
+
+          <a
+            href="#contact"
+            class="btn btn-ghost"
+            data-magnetic
+          >
+            Contact Me
+          </a>
+
+        </div>
+
+
+        <div class="hero-socials reveal">
+
+          <a
+            class="icon-btn"
+            href="https://github.com/mandarsalunkhe24"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+          >
+            GH
+          </a>
+
+          <a
+            class="icon-btn"
+            href="https://www.linkedin.com/in/mandar-salunkhe-bb3b12252/"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+          >
+            in
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- TERMINAL -->
+
+      <div class="terminal reveal">
+
+        <div class="terminal-header">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+
+        <div class="terminal-line">
+
+          <span class="terminal-prompt">></span>
+
+          <span
+            class="terminal-value"
+            id="typing"
+          ></span>
+
+        </div>
+
+
+        <div id="terminal-lines"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================================================
+       ABOUT
+  ========================================================= -->
+
+  <section id="about">
+
+    <div class="wrap about-grid">
+
+      <div>
+
+        <div class="eyebrow reveal">
+          // about
+        </div>
+
+        <h2 class="section-title reveal">
+          A student who learns by building.
+        </h2>
+
+
+        <div class="about-text reveal">
+
+          <p>
+            Hi, I'm Mandar, a Computer Science Engineering student
+            who enjoys turning ideas into working products. I work
+            across full-stack development, cloud technologies,
+            AI/ML, and modern web technologies.
+          </p>
+
+          <p>
+            I'm particularly interested in AI and emerging areas
+            like Agentic AI, while continuing to strengthen my
+            software development fundamentals. My goal is to keep
+            building, experimenting, contributing to GitHub, and
+            eventually work on products that solve meaningful
+            real-world problems.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="info-grid reveal">
+
+        <div class="info-card">
+          <div class="info-label">Focus</div>
+          <div class="info-value">
+            Full-Stack Development
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-label">Exploring</div>
+          <div class="info-value">
+            AI / ML / Agentic AI
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-label">Building</div>
+          <div class="info-value">
+            Real-world Projects
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-label">Goal</div>
+          <div class="info-value">
+            Software Dev & Internships
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================================================
+       SKILLS
+  ========================================================= -->
+
+  <section id="skills">
+
+    <div class="wrap">
+
+      <div class="eyebrow reveal">
+        // skills
+      </div>
+
+      <h2 class="section-title reveal">
+        Technical Toolbox
+      </h2>
+
+      <p class="section-sub reveal">
+        Technologies I've worked with and areas I'm actively
+        deepening my knowledge in.
+      </p>
+
+
+      <div class="skills-grid">
+
+
+        <div class="skill-card reveal">
+
+          <div class="skill-title">
+            <span class="skill-icon"></span>
+            Languages
+          </div>
+
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Python</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+
+        </div>
+
+
+        <div class="skill-card reveal">
+
+          <div class="skill-title">
+            <span class="skill-icon"></span>
+            Frontend
+          </div>
+
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">Figma</span>
+          </div>
+
+        </div>
+
+
+        <div class="skill-card reveal">
+
+          <div class="skill-title">
+            <span class="skill-icon"></span>
+            Backend
+          </div>
+
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express.js</span>
+          </div>
+
+        </div>
+
+
+        <div class="skill-card reveal">
+
+          <div class="skill-title">
+            <span class="skill-icon"></span>
+            Databases
+          </div>
+
+          <div class="tags">
+            <span class="tag">MongoDB</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+
+        </div>
+
+
+        <div class="skill-card reveal">
+
+          <div class="skill-title">
+            <span class="skill-icon"></span>
+            AI / ML
+          </div>
+
+          <div class="tags">
+            <span class="tag">AI/ML</span>
+            <span class="tag">RAG</span>
+            <span class="tag">Agentic AI</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">LangGraph</span>
+            <span class="tag">Streamlit</span>
+          </div>
+
+        </div>
+
+
+        <div class="skill-card reveal">
+
+          <div class="skill-title">
+            <span class="skill-icon"></span>
+            Cloud / DevOps
+          </div>
+
+          <div class="tags">
+            <span class="tag">AWS</span>
+            <span class="tag">EC2</span>
+            <span class="tag">Nginx</span>
+            <span class="tag">PM2</span>
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================================================
+       PROJECTS
+  ========================================================= -->
+
+  <section id="projects">
+
+    <div class="wrap">
+
+      <div class="eyebrow reveal">
+        // projects
+      </div>
+
+      <h2 class="section-title reveal">
+        Things I've Built
+      </h2>
+
+      <p class="section-sub reveal">
+        A collection of applications, AI/ML experiments,
+        cloud projects and development work.
+      </p>
+
+
+      <!-- FILTER -->
+
+      <div class="filter-bar reveal">
+
+        <button
+          class="filter-btn active"
+          data-filter="all"
+        >
+          All
+        </button>
+
+        <button
+          class="filter-btn"
+          data-filter="web"
+        >
+          Web
+        </button>
+
+        <button
+          class="filter-btn"
+          data-filter="ai"
+        >
+          AI / ML
+        </button>
+
+        <button
+          class="filter-btn"
+          data-filter="backend"
+        >
+          Backend
+        </button>
+
+        <button
+          class="filter-btn"
+          data-filter="cloud"
+        >
+          Cloud / DevOps
+        </button>
+
+      </div>
+
+
+
+      <div class="projects-grid">
+
+
+        <!-- =================================================
+             GAME ACHIEVEMENT TRACKER
+        ================================================= -->
+
+        <article
+          class="project-card reveal"
+          data-category="web backend"
+        >
+
+          <div class="project-visual">
+
+            <div class="project-grid"></div>
+
+            <div class="project-orb"></div>
+
+            <div class="project-icon">
+
+              <!-- GAMEPAD -->
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M7 10v4"/>
+                <path d="M5 12h4"/>
+                <circle cx="16.5" cy="12" r=".8"/>
+                <circle cx="19" cy="10" r=".8"/>
+                <path d="M7.5 6h9a4 4 0 0 1 3.8 2.8l1.1 3.7a3 3 0 0 1-5.6 2.2l-.6-1.2H8.8l-.6 1.2a3 3 0 0 1-5.6-2.2l1.1-3.7A4 4 0 0 1 7.5 6Z"/>
+              </svg>
+
+            </div>
+
+            <span class="project-code">
+              GAT.exe
+            </span>
+
+            <div class="project-scan"></div>
+
+          </div>
+
+
+          <div class="project-body">
+
+            <h3>
+              Game Achievement Tracker
+            </h3>
+
+            <p>
+              A web-based game achievement tracking platform
+              that lets users manage and monitor their gaming
+              achievements through an interactive dashboard.
+            </p>
+
+            <div class="tags">
+
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Firebase Auth</span>
+              <span class="tag">Firebase DB</span>
+
+            </div>
+
+            <div class="project-links">
+
+              <a
+                class="btn btn-ghost btn-sm"
+                href="https://mandarsalunkhe24.github.io/GAME-ACHIVEMENT/dashboard.html"
+                target="_blank"
+                rel="noopener"
+              >
+                Live Demo
+              </a>
+
+              <a
+                class="btn btn-ghost btn-sm"
+                href="https://github.com/mandarsalunkhe24/GAME-ACHIVEMENT.git"
+                target="_blank"
+                rel="noopener"
+              >
+                GitHub
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             MUSIC REVENUE
+        ================================================= -->
+
+        <article
+          class="project-card reveal"
+          data-category="ai"
+        >
+
+          <div class="project-visual">
+
+            <div class="project-grid"></div>
+
+            <div class="project-orb"></div>
+
+            <div class="project-icon">
+
+              <!-- CHART -->
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M4 19V5"/>
+                <path d="M4 19h17"/>
+                <path d="m7 15 4-4 3 2 5-6"/>
+                <path d="M17 7h2v2"/>
+              </svg>
+
+            </div>
+
+            <span class="project-code">
+              ML.DASH
+            </span>
+
+            <div class="project-scan"></div>
+
+          </div>
+
+
+          <div class="project-body">
+
+            <h3>
+              Music Revenue Prediction Dashboard
+            </h3>
+
+            <p>
+              An AI/ML-powered dashboard for exploring and
+              predicting music revenue through data-driven
+              analysis and an interactive Streamlit interface.
+            </p>
+
+            <div class="tags">
+
+              <span class="tag">Python</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">Data Analysis</span>
+              <span class="tag">Data Viz</span>
+
+            </div>
+
+            <div class="project-links">
+
+              <a
+                class="btn btn-ghost btn-sm"
+                href="https://music-revenue-prediction-ai.streamlit.app/"
+                target="_blank"
+                rel="noopener"
+              >
+                Live Demo
+              </a>
+
+              <a
+                class="btn btn-ghost btn-sm"
+                href="https://github.com/mandarsalunkhe24/-Music-Revenue-Prediction-Dashboard.git"
+                target="_blank"
+                rel="noopener"
+              >
+                GitHub
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             ENTERPRISEGRID
+        ================================================= -->
+
+        <article
+          class="project-card reveal"
+          data-category="backend cloud"
+        >
+
+          <div class="project-visual">
+
+            <div class="project-grid"></div>
+
+            <div class="project-orb"></div>
+
+            <div class="project-icon">
+
+              <!-- NETWORK -->
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <circle cx="12" cy="5" r="2"/>
+                <circle cx="5" cy="18" r="2"/>
+                <circle cx="19" cy="18" r="2"/>
+                <path d="M12 7v4"/>
+                <path d="m10.5 12-4 4"/>
+                <path d="m13.5 12 4 4"/>
+              </svg>
+
+            </div>
+
+            <span class="project-code">
+              MICRO
+            </span>
+
+            <div class="project-scan"></div>
+
+          </div>
+
+
+          <div class="project-body">
+
+            <h3>
+              EnterpriseGrid Microservices
+            </h3>
+
+            <p>
+              A backend-oriented project exploring
+              microservices-style architecture.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Microservices</span>
+            </div>
+
+            <div class="project-links">
+
+              <a
+                class="btn btn-ghost btn-sm"
+                href="https://github.com/mandarsalunkhe24/-enterprisegrid-microservices.git"
+                target="_blank"
+                rel="noopener"
+              >
+                View Repository
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             POLARIS
+        ================================================= -->
+
+        <article
+          class="project-card reveal"
+          data-category="cloud"
+        >
+
+          <div class="project-visual">
+
+            <div class="project-grid"></div>
+
+            <div class="project-orb"></div>
+
+            <div class="project-icon">
+
+              <!-- TERMINAL -->
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <rect
+                  x="3"
+                  y="4"
+                  width="18"
+                  height="16"
+                  rx="2"
+                />
+                <path d="m7 9 3 3-3 3"/>
+                <path d="M13 15h4"/>
+              </svg>
+
+            </div>
+
+            <span class="project-code">
+              DEVOPS
+            </span>
+
+            <div class="project-scan"></div>
+
+          </div>
+
+
+          <div class="project-body">
+
+            <h3>
+              Polaris Command DevOps
+            </h3>
+
+            <p>
+              A DevOps-focused project centered around
+              deployment and infrastructure workflows.
+            </p>
+
+            <div class="tags">
+              <span class="tag">DevOps</span>
+            </div>
+
+            <div class="project-links">
+
+              <a
+                class="btn btn-ghost btn-sm"
+                href="https://github.com/mandarsalunkhe24/polaris-command-devops.git"
+                target="_blank"
+                rel="noopener"
+              >
+                View Repository
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             CARGOTRACK
+        ================================================= -->
+
+        <article
+          class="project-card reveal"
+          data-category="cloud"
+        >
+
+          <div class="project-visual">
+
+            <div class="project-grid"></div>
+
+            <div class="project-orb"></div>
+
+            <div class="project-icon">
+
+              <!-- CLOUD -->
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/>
+                <path d="M12 12v6"/>
+                <path d="m9.5 14.5 2.5-2.5 2.5 2.5"/>
+              </svg>
+
+            </div>
+
+            <span class="project-code">
+              AWS
+            </span>
+
+            <div class="project-scan"></div>
+
+          </div>
+
+
+          <div class="project-body">
+
+            <h3>
+              CargoTrack AWS
+            </h3>
+
+            <p>
+              A cloud-oriented project built around AWS.
+              Explore the repository for the implementation.
+            </p>
+
+            <div class="tags">
+              <span class="tag">AWS</span>
+            </div>
+
+            <div class="project-links">
+
+              <a
+                class="btn btn-ghost btn-sm"
+                href="https://github.com/mandarsalunkhe24/cargotrack-aws.git"
+                target="_blank"
+                rel="noopener"
+              >
+                View Repository
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             MIGRATION
+        ================================================= -->
+
+        <article
+          class="project-card reveal"
+          data-category="backend cloud"
+        >
+
+          <div class="project-visual">
+
+            <div class="project-grid"></div>
+
+            <div class="project-orb"></div>
+
+            <div class="project-icon">
+
+              <!-- ARROWS -->
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M4 7h14"/>
+                <path d="m14 3 4 4-4 4"/>
+                <path d="M20 17H6"/>
+                <path d="m10 13-4 4 4 4"/>
+              </svg>
+
+            </div>
+
+            <span class="project-code">
+              MIGRATE
+            </span>
+
+            <div class="project-scan"></div>
+
+          </div>
+
+
+          <div class="project-body">
+
+            <h3>
+              Migration Configuration Project
+            </h3>
+
+            <p>
+              A project focused on configuration and
+              migration workflows.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Configuration</span>
+            </div>
+
+            <div class="project-links">
+
+              <a
+                class="btn btn-ghost btn-sm"
+                href="https://github.com/mandarsalunkhe24/migration-configuration-project.git"
+                target="_blank"
+                rel="noopener"
+              >
+                View Repository
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             CAREWATCH
+        ================================================= -->
+
+        <article
+          class="project-card reveal"
+          data-category="web"
+        >
+
+          <div class="project-visual">
+
+            <div class="project-grid"></div>
+
+            <div class="project-orb"></div>
+
+            <div class="project-icon">
+
+              <!-- SHIELD -->
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M12 3 20 6v5c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10V6l8-3Z"/>
+                <path d="M8.5 12h7"/>
+                <path d="M12 8.5v7"/>
+              </svg>
+
+            </div>
+
+            <span class="project-code">
+              CARE
+            </span>
+
+            <div class="project-scan"></div>
+
+          </div>
+
+
+          <div class="project-body">
+
+            <h3>
+              CareWatch
+            </h3>
+
+            <p>
+              An application project exploring a monitoring
+              and care-focused use case.
+            </p>
+
+            <div class="tags">
+              <span class="tag">Application</span>
+            </div>
+
+            <div class="project-links">
+
+              <a
+                class="btn btn-ghost btn-sm"
+                href="https://github.com/mandarsalunkhe24/CareWatch-.git"
+                target="_blank"
+                rel="noopener"
+              >
+                View Repository
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================================================
+       GITHUB
+  ========================================================= -->
+
+  <section id="github">
+
+    <div class="wrap">
+
+      <div class="github-panel reveal">
+
+        <div class="eyebrow" style="justify-content:center;">
+          // activity
+        </div>
+
+        <h2>
+          Code. Build. Commit. Repeat.
+        </h2>
+
+        <p>
+          Most of my learning happens by building.
+          Explore my repositories, experiments, and
+          projects on GitHub.
+        </p>
+
+        <a
+          href="https://github.com/mandarsalunkhe24"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          data-magnetic
+        >
+          Explore My GitHub
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================================================
+       CONTACT
+  ========================================================= -->
+
+  <section id="contact">
+
+    <div class="wrap contact-grid">
+
+
+      <!-- CONTACT INFO -->
+
+      <div>
+
+        <div class="eyebrow reveal">
+          // contact
+        </div>
+
+        <h2 class="section-title reveal">
+          Let's Build Something.
+        </h2>
+
+        <p class="section-sub reveal">
+          Have an internship opportunity, project idea,
+          collaboration, or just want to connect?
+          I'd love to hear from you.
+        </p>
+
+
+        <div class="contact-info reveal">
+
+
+          <!-- EMAIL -->
+
+          <a
+            class="contact-item"
+            href="mailto:salunkhemandar2424@gmail.com"
+          >
+
+            <span class="contact-icon">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <rect
+                  x="2"
+                  y="4"
+                  width="20"
+                  height="16"
+                  rx="2"
+                />
+
+                <path d="m22 6-10 7L2 6"/>
+
+              </svg>
+
+            </span>
+
+            <span>
+
+              <span class="contact-label">
+                Email
+              </span>
+
+              <span class="contact-value">
+                salunkhemandar2424@gmail.com
+              </span>
+
+            </span>
+
+          </a>
+
+
+          <!-- PHONE -->
+
+          <a
+            class="contact-item"
+            href="tel:+918657587020"
+          >
+
+            <span class="contact-icon">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.4c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/>
+              </svg>
+
+            </span>
+
+            <span>
+
+              <span class="contact-label">
+                Phone
+              </span>
+
+              <span class="contact-value">
+                +91 86575 87020
+              </span>
+
+            </span>
+
+          </a>
+
+
+          <!-- LINKEDIN -->
+
+          <a
+            class="contact-item"
+            href="https://www.linkedin.com/in/mandar-salunkhe-bb3b12252/"
+            target="_blank"
+            rel="noopener"
+          >
+
+            <span class="contact-icon">
+              <strong>in</strong>
+            </span>
+
+            <span>
+
+              <span class="contact-label">
+                LinkedIn
+              </span>
+
+              <span class="contact-value">
+                /in/mandar-salunkhe
+              </span>
+
+            </span>
+
+          </a>
+
+
+          <!-- GITHUB -->
+
+          <a
+            class="contact-item"
+            href="https://github.com/mandarsalunkhe24"
+            target="_blank"
+            rel="noopener"
+          >
+
+            <span class="contact-icon">
+              <strong>GH</strong>
+            </span>
+
+            <span>
+
+              <span class="contact-label">
+                GitHub
+              </span>
+
+              <span class="contact-value">
+                github.com/mandarsalunkhe24
+              </span>
+
+            </span>
+
+          </a>
+
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =====================================================
+           WORKING FORMSPREE FORM
+      ===================================================== -->
+
+      <form
+        id="contact-form"
+        class="contact-form reveal"
+        action="https://formspree.io/f/mvkpvjgq"
+        method="POST"
+        novalidate
+      >
+
+        <!-- Formspree email subject -->
+
+        <input
+          type="hidden"
+          name="_subject"
+          value="New Portfolio Contact — Mandar Salunkhe"
+        >
+
+
+        <div class="form-group">
+
+          <label for="name">
+            Name
+          </label>
+
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your name"
+            autocomplete="name"
+            required
+          >
+
+          <div
+            class="form-error"
+            id="name-error"
+          ></div>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="email">
+            Email
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+
+          <div
+            class="form-error"
+            id="email-error"
+          ></div>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="message">
+            Message
+          </label>
+
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Tell me about your idea, opportunity, or project..."
+            required
+          ></textarea>
+
+          <div
+            class="form-error"
+            id="message-error"
+          ></div>
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-full"
+          id="submit-button"
+          data-magnetic
+        >
+          <span id="submit-text">
+            Send Message
+          </span>
+
+          <svg
+            id="submit-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line
+              x1="22"
+              y1="2"
+              x2="11"
+              y2="13"
+            />
+
+            <polygon
+              points="22 2 15 22 11 13 2 9 22 2"
+            />
+          </svg>
+
+        </button>
+
+
+        <!-- SUCCESS -->
+
+        <div
+          class="form-message success"
+          id="success-message"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="m5 12 4 4L19 6"/>
+          </svg>
+
+          <span>
+            Message sent successfully!
+            I'll get back to you soon.
+          </span>
+
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div
+          class="form-message error"
+          id="error-message"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+
+          </svg>
+
+          <span>
+            Something went wrong.
+            Please email me directly at
+            salunkhemandar2424@gmail.com
+          </span>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+
+  <footer>
+
+    <div class="wrap footer-inner">
+
+      <div>
+
+        <a href="#hero" class="logo">
+          <span class="logo-dot"></span>
+          Mandar Salunkhe
+        </a>
+
+        <p class="footer-text">
+          CSE Student • Full-Stack Developer • AI/ML Enthusiast
+        </p>
+
+      </div>
+
+
+      <div class="footer-socials">
+
+        <a
+          class="icon-btn"
+          href="https://github.com/mandarsalunkhe24"
+          target="_blank"
+          rel="noopener"
+        >
+          GH
+        </a>
+
+        <a
+          class="icon-btn"
+          href="https://www.linkedin.com/in/mandar-salunkhe-bb3b12252/"
+          target="_blank"
+          rel="noopener"
+        >
+          in
+        </a>
+
+        <a
+          class="icon-btn"
+          href="mailto:salunkhemandar2424@gmail.com"
+        >
+          @
+        </a>
+
+      </div>
+
+    </div>
+
+    <div
+      class="wrap"
+      style="
+        margin-top:25px;
+        padding-top:20px;
+        border-top:1px solid var(--border);
+        text-align:center;
+      "
+    >
+
+      <p class="footer-text">
+        © 2026 Mandar Salunkhe. Built with curiosity & code.
+      </p>
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================= -->
+
+  <script>
+
+    /* =========================================================
+       THEME
+    ========================================================= */
+
+    const root = document.documentElement;
+
+    const themeToggle =
+      document.getElementById("theme-toggle");
+
+    const themeIcon =
+      document.getElementById("theme-icon");
+
+
+    const sunIcon = `
+      <circle cx="12" cy="12" r="4"/>
+      <path d="
+        M12 2v2
+        M12 20v2
+        M4.9 4.9l1.4 1.4
+        M17.7 17.7l1.4 1.4
+        M2 12h2
+        M20 12h2
+        M4.9 19.1l1.4-1.4
+        M17.7 6.3l1.4-1.4
+      "/>
+    `;
+
+    const moonIcon = `
+      <path d="
+        M21 12.8
+        A9 9 0 1 1
+        11.2 3
+        A7 7 0 0 0
+        21 12.8Z
+      "/>
+    `;
+
+
+    function setTheme(theme) {
+
+      root.setAttribute(
+        "data-theme",
+        theme
+      );
+
+      themeIcon.innerHTML =
+        theme === "dark"
+          ? sunIcon
+          : moonIcon;
+
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark"
+          ? "Switch to light mode"
+          : "Switch to dark mode"
+      );
+
+      localStorage.setItem(
+        "portfolio-theme",
+        theme
+      );
+    }
+
+
+    const savedTheme =
+      localStorage.getItem("portfolio-theme") ||
+      "dark";
+
+    setTheme(savedTheme);
+
+
+    themeToggle.addEventListener(
+      "click",
+      () => {
+
+        const current =
+          root.getAttribute("data-theme");
+
+        setTheme(
+          current === "dark"
+            ? "light"
+            : "dark"
+        );
+
+      }
+    );
+
+
+    /* =========================================================
+       MOBILE MENU
+    ========================================================= */
+
+    const hamburger =
+      document.getElementById("hamburger");
+
+    const mobileMenu =
+      document.getElementById("mobile-menu");
+
+
+    hamburger.addEventListener(
+      "click",
+      () => {
+
+        const isOpen =
+          mobileMenu.classList.toggle("open");
+
+        hamburger.setAttribute(
+          "aria-expanded",
+          isOpen
+        );
+
+      }
+    );
+
+
+    mobileMenu
+      .querySelectorAll("a")
+      .forEach(link => {
+
+        link.addEventListener(
+          "click",
+          () => {
+
+            mobileMenu.classList.remove("open");
+
+            hamburger.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+          }
+        );
+
+      });
+
+
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
+
+    const navbar =
+      document.getElementById("navbar");
+
+    window.addEventListener(
+      "scroll",
+      () => {
+
+        navbar.classList.toggle(
+          "scrolled",
+          window.scrollY > 30
+        );
+
+      },
+      { passive: true }
+    );
+
+
+    /* =========================================================
+       ACTIVE NAVIGATION
+    ========================================================= */
+
+    const sections =
+      document.querySelectorAll(
+        "section[id]"
+      );
+
+    const navLinks =
+      document.querySelectorAll(
+        ".nav-link"
+      );
+
+
+    const navObserver =
+      new IntersectionObserver(
+        entries => {
+
+          entries.forEach(entry => {
+
+            if (!entry.isIntersecting) return;
+
+            const id =
+              entry.target.id;
+
+            navLinks.forEach(link => {
+
+              link.classList.toggle(
+                "active",
+                link.getAttribute("href") ===
+                `#${id}`
+              );
+
+            });
+
+          });
+
+        },
+        {
+          rootMargin:
+            "-45% 0px -50% 0px"
+        }
+      );
+
+
+    sections.forEach(
+      section =>
+        navObserver.observe(section)
+    );
+
+
+    /* =========================================================
+       SCROLL REVEAL
+    ========================================================= */
+
+    const revealObserver =
+      new IntersectionObserver(
+        entries => {
+
+          entries.forEach(
+            (entry, index) => {
+
+              if (!entry.isIntersecting)
+                return;
+
+              entry.target.style.transitionDelay =
+                `${(index % 4) * 70}ms`;
+
+              entry.target.classList.add(
+                "in-view"
+              );
+
+              revealObserver.unobserve(
+                entry.target
+              );
+
+            }
+          );
+
+        },
+        {
+          threshold: .12
+        }
+      );
+
+
+    document
+      .querySelectorAll(".reveal")
+      .forEach(
+        element =>
+          revealObserver.observe(element)
+      );
+
+
+    /* =========================================================
+       CUSTOM CURSOR
+    ========================================================= */
+
+    const isCoarse =
+      window.matchMedia(
+        "(hover:none), (pointer:coarse)"
+      ).matches;
+
+
+    if (!isCoarse) {
+
+      const dot =
+        document.getElementById(
+          "cursor-dot"
+        );
+
+      const ring =
+        document.getElementById(
+          "cursor-ring"
+        );
+
+
+      let mouseX = 0;
+      let mouseY = 0;
+
+      let ringX = 0;
+      let ringY = 0;
+
+
+      window.addEventListener(
+        "mousemove",
+        event => {
+
+          mouseX = event.clientX;
+          mouseY = event.clientY;
+
+          dot.style.transform =
+            `translate(${mouseX}px,${mouseY}px)
+             translate(-50%,-50%)`;
+
+        }
+      );
+
+
+      function cursorLoop() {
+
+        ringX +=
+          (mouseX - ringX) * .16;
+
+        ringY +=
+          (mouseY - ringY) * .16;
+
+
+        ring.style.transform =
+          `translate(${ringX}px,${ringY}px)
+           translate(-50%,-50%)`;
+
+
+        requestAnimationFrame(
+          cursorLoop
+        );
+
+      }
+
+
+      cursorLoop();
+
+
+      document
+        .querySelectorAll(
+          "a, button, [data-magnetic]"
+        )
+        .forEach(element => {
+
+          element.addEventListener(
+            "mouseenter",
+            () =>
+              ring.classList.add(
+                "hovering"
+              )
+          );
+
+          element.addEventListener(
+            "mouseleave",
+            () =>
+              ring.classList.remove(
+                "hovering"
+              )
+          );
+
+        });
+
+
+      document
+        .querySelectorAll(
+          "[data-magnetic]"
+        )
+        .forEach(element => {
+
+          element.addEventListener(
+            "mousemove",
+            event => {
+
+              const rect =
+                element.getBoundingClientRect();
+
+              const x =
+                (event.clientX -
+                  rect.left -
+                  rect.width / 2) *
+                .12;
+
+              const y =
+                (event.clientY -
+                  rect.top -
+                  rect.height / 2) *
+                .12;
+
+              element.style.transform =
+                `translate(${x}px,${y}px)`;
+
+            }
+          );
+
+
+          element.addEventListener(
+            "mouseleave",
+            () => {
+
+              element.style.transform =
+                "";
+
+            }
+          );
+
+        });
+
+    }
+
+
+    /* =========================================================
+       BACKGROUND PARTICLES
+    ========================================================= */
+
+    const canvas =
+      document.getElementById(
+        "bg-canvas"
+      );
+
+    const ctx =
+      canvas.getContext("2d");
+
+
+    let width;
+    let height;
+
+    let particles = [];
+
+
+    function resizeCanvas() {
+
+      width =
+        canvas.width =
+        window.innerWidth;
+
+      height =
+        canvas.height =
+        window.innerHeight;
+
+
+      const count =
+        Math.min(
+          65,
+          Math.floor(
+            (width * height) /
+            28000
+          )
+        );
+
+
+      particles = [];
+
+
+      for (
+        let i = 0;
+        i < count;
+        i++
+      ) {
+
+        particles.push({
+
+          x:
+            Math.random() *
+            width,
+
+          y:
+            Math.random() *
+            height,
+
+          vx:
+            (Math.random() - .5) *
+            .22,
+
+          vy:
+            (Math.random() - .5) *
+            .22
+
+        });
+
+      }
+
+    }
+
+
+    resizeCanvas();
+
+    window.addEventListener(
+      "resize",
+      resizeCanvas
+    );
+
+
+    function drawBackground() {
+
+      ctx.clearRect(
+        0,
+        0,
+        width,
+        height
+      );
+
+
+      const dark =
+        root.getAttribute(
+          "data-theme"
+        ) !== "light";
+
+
+      const lineColor =
+        dark
+          ? "139,92,246"
+          : "124,58,237";
+
+
+      const dotColor =
+        dark
+          ? "167,139,250"
+          : "124,58,237";
+
+
+      particles.forEach(p => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+
+        if (
+          p.x < 0 ||
+          p.x > width
+        ) {
+          p.vx *= -1;
+        }
+
+
+        if (
+          p.y < 0 ||
+          p.y > height
+        ) {
+          p.vy *= -1;
+        }
+
+      });
+
+
+      for (
+        let i = 0;
+        i < particles.length;
+        i++
+      ) {
+
+        for (
+          let j = i + 1;
+          j < particles.length;
+          j++
+        ) {
+
+          const a =
+            particles[i];
+
+          const b =
+            particles[j];
+
+
+          const dx =
+            a.x - b.x;
+
+          const dy =
+            a.y - b.y;
+
+
+          const distance =
+            Math.sqrt(
+              dx * dx +
+              dy * dy
+            );
+
+
+          if (distance < 125) {
+
+            ctx.strokeStyle =
+              `rgba(${lineColor},
+              ${.12 *
+              (1 - distance / 125)})`;
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+              a.x,
+              a.y
+            );
+
+            ctx.lineTo(
+              b.x,
+              b.y
+            );
+
+            ctx.stroke();
+
+          }
+
+        }
+
+      }
+
+
+      particles.forEach(p => {
+
+        ctx.fillStyle =
+          `rgba(${dotColor},.55)`;
+
+        ctx.beginPath();
+
+        ctx.arc(
+          p.x,
+          p.y,
+          1.5,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fill();
+
+      });
+
+
+      requestAnimationFrame(
+        drawBackground
+      );
+
+    }
+
+
+    drawBackground();
+
+
+    /* =========================================================
+       TERMINAL TYPING
+    ========================================================= */
+
+    const typing =
+      document.getElementById(
+        "typing"
+      );
+
+    const terminalLines =
+      document.getElementById(
+        "terminal-lines"
+      );
+
+
+    const terminalText = [
+      "whoami --student",
+      "status: seeking internship",
+      "stack: react · node · python",
+      "focus: agentic_ai.build()"
+    ];
+
+
+    let lineIndex = 0;
+    let charIndex = 0;
+
+
+    function typeTerminal() {
+
+      if (
+        lineIndex >=
+        terminalText.length
+      ) {
+        return;
+      }
+
+
+      const current =
+        terminalText[lineIndex];
+
+
+      if (
+        charIndex <=
+        current.length
+      ) {
+
+        typing.textContent =
+          current.slice(
+            0,
+            charIndex
+          );
+
+        charIndex++;
+
+        setTimeout(
+          typeTerminal,
+          38
+        );
+
+        return;
+
+      }
+
+
+      setTimeout(
+        () => {
+
+          const row =
+            document.createElement(
+              "div"
+            );
+
+          row.className =
+            "terminal-line";
+
+
+          row.innerHTML = `
+            <span class="terminal-prompt">></span>
+            <span class="terminal-value">
+              ${current}
+            </span>
+          `;
+
+
+          terminalLines.appendChild(
+            row
+          );
+
+
+          lineIndex++;
+
+          charIndex = 0;
+
+          typing.textContent = "";
+
+
+          typeTerminal();
+
+        },
+        700
+      );
+
+    }
+
+
+    typeTerminal();
+
+
+    /* =========================================================
+       PROJECT FILTER
+    ========================================================= */
+
+    const filterButtons =
+      document.querySelectorAll(
+        ".filter-btn"
+      );
+
+    const projectCards =
+      document.querySelectorAll(
+        ".project-card"
+      );
+
+
+    filterButtons.forEach(button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          filterButtons.forEach(
+            btn =>
+              btn.classList.remove(
+                "active"
+              )
+          );
+
+
+          button.classList.add(
+            "active"
+          );
+
+
+          const filter =
+            button.dataset.filter;
+
+
+          projectCards.forEach(card => {
+
+            const categories =
+              card.dataset.category
+                .split(" ");
+
+
+            const show =
+              filter === "all" ||
+              categories.includes(
+                filter
+              );
+
+
+            card.classList.toggle(
+              "hidden",
+              !show
+            );
+
+          });
+
+        }
+      );
+
+    });
+
+
+    /* =========================================================
+       FORMSPREE CONTACT FORM
+    ========================================================= */
+
+    const form =
+      document.getElementById(
+        "contact-form"
+      );
+
+
+    const submitButton =
+      document.getElementById(
+        "submit-button"
+      );
+
+
+    const submitText =
+      document.getElementById(
+        "submit-text"
+      );
+
+
+    const successMessage =
+      document.getElementById(
+        "success-message"
+      );
+
+
+    const errorMessage =
+      document.getElementById(
+        "error-message"
+      );
+
+
+    form.addEventListener(
+      "submit",
+      async event => {
+
+        event.preventDefault();
+
+
+        /*
+          RESET MESSAGES
+        */
+
+        successMessage.classList.remove(
+          "show"
+        );
+
+        errorMessage.classList.remove(
+          "show"
+        );
+
+
+        document
+          .querySelectorAll(
+            ".form-error"
+          )
+          .forEach(
+            error =>
+              error.textContent = ""
+          );
+
+
+        /*
+          GET FIELDS
+        */
+
+        const name =
+          document.getElementById(
+            "name"
+          );
+
+        const email =
+          document.getElementById(
+            "email"
+          );
+
+        const message =
+          document.getElementById(
+            "message"
+          );
+
+
+        let valid = true;
+
+
+        /*
+          NAME VALIDATION
+        */
+
+        if (
+          name.value.trim().length < 2
+        ) {
+
+          document.getElementById(
+            "name-error"
+          ).textContent =
+            "Please enter your name.";
+
+          valid = false;
+
+        }
+
+
+        /*
+          EMAIL VALIDATION
+        */
+
+        const emailPattern =
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+        if (
+          !emailPattern.test(
+            email.value.trim()
+          )
+        ) {
+
+          document.getElementById(
+            "email-error"
+          ).textContent =
+            "Please enter a valid email.";
+
+          valid = false;
+
+        }
+
+
+        /*
+          MESSAGE VALIDATION
+        */
+
+        if (
+          message.value.trim().length < 10
+        ) {
+
+          document.getElementById(
+            "message-error"
+          ).textContent =
+            "Message should be at least 10 characters.";
+
+          valid = false;
+
+        }
+
+
+        if (!valid) {
+          return;
+        }
+
+
+        /*
+          LOADING STATE
+        */
+
+        submitButton.classList.add(
+          "sending"
+        );
+
+        submitButton.disabled = true;
+
+        submitText.textContent =
+          "Sending...";
+
+
+        /*
+          SUBMIT TO FORMSPREE
+        */
+
+        try {
+
+          const response =
+            await fetch(
+              form.action,
+              {
+                method: "POST",
+
+                body:
+                  new FormData(form),
+
+                headers: {
+                  "Accept":
+                    "application/json"
+                }
+              }
+            );
+
+
+          if (
+            response.ok
+          ) {
+
+            /*
+              SUCCESS
+            */
+
+            form.reset();
+
+            successMessage.classList.add(
+              "show"
+            );
+
+            submitText.textContent =
+              "Message Sent ✓";
+
+
+            setTimeout(
+              () => {
+
+                submitText.textContent =
+                  "Send Message";
+
+                successMessage.classList.remove(
+                  "show"
+                );
+
+              },
+              5000
+            );
+
+
+          } else {
+
+            throw new Error(
+              "Form submission failed"
+            );
+
+          }
+
+
+        } catch (error) {
+
+          /*
+            ERROR
+          */
+
+          errorMessage.classList.add(
+            "show"
+          );
+
+          submitText.textContent =
+            "Try Again";
+
+
+        } finally {
+
+          submitButton.classList.remove(
+            "sending"
+          );
+
+          submitButton.disabled = false;
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
