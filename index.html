@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandar Salunkhe | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brandLight: '#ffffff',
+                        brandAccent: '#f4f9d8', /* Pale yellow-green from reference */
+                        brandDark: '#111111',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #111111;
+            overflow-x: hidden;
+        }
+
+        /* Split Background Effect */
+        .split-bg {
+            background: #ffffff;
+        }
+
+        @media (min-width: 1024px) {
+            .split-bg {
+                background: linear-gradient(90deg, #ffffff 55%, #f4f9d8 55%);
+            }
+        }
+
+        /* Outline Text Style */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px #111111;
+        }
+
+        @media (min-width: 768px) {
+            .text-outline {
+                -webkit-text-stroke: 2.5px #111111;
+            }
+        }
+
+        /* Brutalist Buttons */
+        .brutal-btn {
+            border: 2px solid #111111;
+            background-color: #ffffff;
+            color: #111111;
+            box-shadow: 5px 5px 0px 0px #111111;
+            transition: all 0.2s ease;
+            font-weight: 700;
+        }
+
+        .brutal-btn:hover {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px 0px #111111;
+        }
+
+        /* Brutalist Image Containers */
+        .brutal-img {
+            position: relative;
+            z-index: 1;
+            border: 2px solid #111111;
+            background-color: #ffffff;
+        }
+
+        .brutal-img::before {
+            content: "";
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 100%;
+            height: 100%;
+            background-color: #111111;
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+
+        .brutal-img:hover::before {
+            top: 0.5rem;
+            left: 0.5rem;
+        }
+
+        /* Hover links with underline */
+        .hover-underline {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        .hover-underline:hover::after {
+            width: 100%;
+        }
+
+        /* Scroll indicator bounce */
+        @keyframes bounce-small {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(5px);
+            }
+        }
+
+        .animate-bounce-small {
+            animation: bounce-small 2s infinite ease-in-out;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .delay-300 {
+            transition-delay: 300ms;
+        }
+
+        /* Infinite Marquee Styles */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            width: 100%;
+            padding: 1rem 0;
+        }
+
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            animation: scroll-left 35s linear infinite;
+        }
+
+        .marquee-content.reverse {
+            animation: scroll-right 35s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-right {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Specific outline for the marquee to match reference */
+        .text-outline-light {
+            color: transparent;
+            -webkit-text-stroke: 1.5px #d1d5db;
+            /* Tailwind gray-300 */
+        }
+
+        @media (min-width: 768px) {
+            .text-outline-light {
+                -webkit-text-stroke: 2px #d1d5db;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-brandDark selection:text-white">
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-sm lg:bg-transparent lg:backdrop-blur-none border-b lg:border-none border-gray-200 transition-all duration-300"
+        id="navbar">
+        <div class="max-w-[1400px] mx-auto px-6 py-6 flex justify-between items-center">
+
+            <!-- Logo -->
+            <a href="#" class="font-display font-black text-xl lg:text-2xl leading-none tracking-tight">
+                Mandar<br>Salunkhe.
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex space-x-10">
+                <a href="#about" class="font-medium text-sm hover-underline">Portfolio</a>
+                <a href="#projects" class="font-medium text-sm hover-underline">Projects</a>
+                <a href="#timeline" class="font-medium text-sm hover-underline">Timeline</a>
+                <a href="#roadmap" class="font-medium text-sm hover-underline">Roadmap</a>
+                <a href="#skills" class="font-medium text-sm hover-underline">Skills</a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="hidden md:flex items-center space-x-5">
+                <a href="https://github.com/mandarsalunkhe24" target="_blank"
+                    class="text-brandDark hover:opacity-70 transition-opacity">
+                    <i class="ph-fill ph-github-logo text-2xl"></i>
+                </a>
+                <a href="https://linkedin.com/in/mandar-salunkhe-bb3b12252/" target="_blank"
+                    class="text-brandDark hover:opacity-70 transition-opacity">
+                    <i class="ph-fill ph-linkedin-logo text-2xl"></i>
+                </a>
+                <a href="mailto:salunkhemandar2424@gmail.com"
+                    class="text-brandDark hover:opacity-70 transition-opacity">
+                    <i class="ph-fill ph-envelope-simple text-2xl"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl focus:outline-none" id="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div class="hidden bg-white border-b border-gray-200 absolute w-full left-0 flex-col px-6 py-4 gap-4 shadow-xl"
+            id="mobile-menu">
+            <a href="#about" class="font-bold text-lg mobile-link">Portfolio</a>
+            <a href="#projects" class="font-bold text-lg mobile-link">Projects</a>
+            <a href="#timeline" class="font-bold text-lg mobile-link">Timeline</a>
+            <a href="#roadmap" class="font-bold text-lg mobile-link">Roadmap</a>
+            <a href="#skills" class="font-bold text-lg mobile-link">Skills</a>
+            <div class="flex gap-4 pt-4 border-t border-gray-100 mt-2">
+                <a href="https://github.com/mandarsalunkhe24" target="_blank"><i
+                        class="ph-fill ph-github-logo text-3xl"></i></a>
+                <a href="https://linkedin.com/in/mandar-salunkhe-bb3b12252/" target="_blank"><i
+                        class="ph-fill ph-linkedin-logo text-3xl"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="split-bg min-h-screen relative pt-32 lg:pt-0 flex items-center" id="about">
+        <div
+            class="max-w-[1400px] mx-auto w-full px-6 flex flex-col lg:flex-row items-center justify-between h-full relative z-10">
+
+            <!-- Left Content: Typography and Bio -->
+            <div class="w-full lg:w-[55%] pr-0 lg:pr-12 pt-10 lg:pt-20 text-left">
+                <h2 class="font-display font-bold text-3xl lg:text-4xl mb-4 tracking-tight">Hi! I'm</h2>
+
+                <h1 class="font-display font-black text-[15vw] lg:text-[7.5rem] leading-[0.9] tracking-tight mb-8">
+                    <span class="text-outline block">Mandar</span>
+                    <span class="text-outline block">Salunkhe</span>
+                </h1>
+
+                <p class="text-base lg:text-lg text-gray-700 max-w-lg mb-10 leading-relaxed font-medium">
+                    Computer Science Engineering student at ITM Skills University who enjoys turning ideas into working
+                    products across full-stack development, cloud technologies, and AI/ML. Actively seeking a software
+                    development internship.
+                </p>
+
+                <div class="flex items-center gap-6">
+                    <a href="mailto:salunkhemandar2424@gmail.com"
+                        class="brutal-btn px-8 py-3.5 text-sm uppercase tracking-wider">
+                        Hire Me
+                    </a>
+                    <a href="#projects"
+                        class="font-bold text-sm hover-underline uppercase tracking-wider flex items-center gap-2">
+                        View Work <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Content: Hero Image -->
+            <div
+                class="w-full lg:w-[45%] mt-16 lg:mt-20 flex justify-center lg:justify-end items-center lg:items-end relative h-[50vh] lg:h-[80vh] pb-0 lg:pb-12 reveal delay-200">
+                <img src="image.png" alt="Mandar Salunkhe at Mumbai Tech Week"
+                    class="object-cover h-[400px] lg:h-[550px] w-full max-w-[320px] lg:max-w-[420px] border-2 border-brandDark shadow-[12px_12px_0px_0px_#111111] hover:-translate-y-2 hover:shadow-[16px_16px_0px_0px_#111111] transition-all duration-300 bg-white">
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-6 lg:left-[55%] lg:-ml-24 flex flex-col items-center gap-2 z-20">
+            <span class="font-semibold text-xs uppercase tracking-widest text-gray-500">Explore more</span>
+            <i class="ph-bold ph-arrow-down text-xl text-gray-500 animate-bounce-small"></i>
+        </div>
+    </header>
+
+    <section class="py-20 bg-brandAccent lg:bg-white border-y-2 border-brandDark">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div
+                class="grid grid-cols-2 lg:grid-cols-4 gap-10 text-center lg:text-left divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-brandDark/20 reveal">
+
+                <div class="pt-6 lg:pt-0 lg:px-8 first:pt-0 first:lg:px-0 lg:first:pr-8">
+                    <h3 class="font-display font-black text-5xl lg:text-7xl text-outline mb-2">7.14</h3>
+                    <p class="font-bold text-base lg:text-lg uppercase tracking-wide">CGPA</p>
+                    <p class="text-sm text-gray-600 mt-1">B.Tech CSE (2024-2028)</p>
+                </div>
+
+                <div class="pt-6 lg:pt-0 lg:px-8">
+                    <h3 class="font-display font-black text-5xl lg:text-7xl text-outline mb-2">4+</h3>
+                    <p class="font-bold text-base lg:text-lg uppercase tracking-wide">Focus Areas</p>
+                    <p class="text-sm text-gray-600 mt-1">Full-Stack, AI/ML, Cloud, DevOps</p>
+                </div>
+
+                <div class="pt-6 lg:pt-0 lg:px-8">
+                    <h3 class="font-display font-black text-5xl lg:text-7xl text-outline mb-2">7+</h3>
+                    <p class="font-bold text-base lg:text-lg uppercase tracking-wide">Projects Built</p>
+                    <p class="text-sm text-gray-600 mt-1">From web apps to microservices</p>
+                </div>
+
+                <div class="pt-6 lg:pt-0 lg:px-8">
+                    <h3 class="font-display font-black text-5xl lg:text-7xl text-outline mb-2">100%</h3>
+                    <p class="font-bold text-base lg:text-lg uppercase tracking-wide">Passion</p>
+                    <p class="text-sm text-gray-600 mt-1">For Agentic AI & Modern Tooling</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 bg-white relative">
+        <div class="max-w-[1400px] mx-auto px-6">
+
+            <!-- Section Title matching image_8c7621.jpg -->
+            <div class="mb-24 flex flex-col lg:flex-row lg:items-center gap-8 reveal">
+                <h2
+                    class="font-display font-black text-[12vw] lg:text-[5rem] leading-[0.9] text-outline uppercase whitespace-nowrap">
+                    Case studies<br>& projects
+                </h2>
+                <div class="flex-grow border-b-2 border-brandDark hidden lg:block mt-10"></div>
+            </div>
+
+            <div class="space-y-32">
+
+                <!-- Project 1: Game Achievement Tracker -->
+                <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20 reveal">
+                    <div class="w-full lg:w-1/2 text-left">
+                        <h4 class="font-bold text-xl mb-4">Featured Project #1</h4>
+                        <h3 class="font-display font-black text-4xl lg:text-5xl mb-6">Game Achievement Tracker</h3>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-3 py-1 bg-brandAccent border border-brandDark text-xs font-bold uppercase tracking-wider">HTML/CSS/JS</span>
+                            <span
+                                class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Firebase</span>
+                        </div>
+
+                        <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                            Built a web-based dashboard for users to manage and monitor their gaming achievements.
+                            Implemented robust user authentication and real-time database integration using Firebase to
+                            ensure seamless data syncing.
+                        </p>
+
+                        <div class="flex gap-6 items-center">
+                            <a href="https://mandarsalunkhe24.github.io/GAME-ACHIVEMENT/dashboard.html" target="_blank"
+                                class="font-bold text-sm uppercase tracking-wider flex items-center gap-2 hover:gap-3 transition-all hover-underline">
+                                Live Demo <i class="ph-bold ph-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/mandarsalunkhe24/GAME-ACHIVEMENT" target="_blank"
+                                class="text-gray-500 hover:text-brandDark transition-colors">
+                                <i class="ph-fill ph-github-logo text-3xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <div class="brutal-img">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop"
+                                alt="Gaming Dashboard Mockup"
+                                class="w-full aspect-[4/3] object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Music Revenue Prediction -->
+                <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20 reveal">
+                    <div class="w-full lg:w-1/2">
+                        <div class="brutal-img">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop"
+                                alt="Data Visualization Dashboard"
+                                class="w-full aspect-[4/3] object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 text-left">
+                        <h4 class="font-bold text-xl mb-4">Featured Project #2</h4>
+                        <h3 class="font-display font-black text-4xl lg:text-5xl mb-6">Music Revenue Prediction</h3>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-3 py-1 bg-brandAccent border border-brandDark text-xs font-bold uppercase tracking-wider">Python</span>
+                            <span
+                                class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">AI/ML</span>
+                            <span
+                                class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Streamlit</span>
+                        </div>
+
+                        <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                            Engineered an AI/ML-powered dashboard to explore and predict music revenue based on complex
+                            datasets. Deployed an interactive analysis interface using Streamlit, delivering clear data
+                            visualization to stakeholders.
+                        </p>
+
+                        <div class="flex gap-6 items-center">
+                            <a href="https://music-revenue-prediction-ai.streamlit.app" target="_blank"
+                                class="font-bold text-sm uppercase tracking-wider flex items-center gap-2 hover:gap-3 transition-all hover-underline">
+                                Live App <i class="ph-bold ph-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/mandarsalunkhe24/-Music-Revenue-Prediction-Dashboard"
+                                target="_blank" class="text-gray-500 hover:text-brandDark transition-colors">
+                                <i class="ph-fill ph-github-logo text-3xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: EnterpriseGrid Microservices -->
+                <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20 reveal">
+                    <div class="w-full lg:w-1/2 text-left">
+                        <h4 class="font-bold text-xl mb-4">Featured Project #3</h4>
+                        <h3 class="font-display font-black text-4xl lg:text-5xl mb-6">EnterpriseGrid Microservices</h3>
+
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-3 py-1 bg-brandAccent border border-brandDark text-xs font-bold uppercase tracking-wider">Backend</span>
+                            <span
+                                class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Node.js</span>
+                            <span
+                                class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Microservices</span>
+                        </div>
+
+                        <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                            A self-directed backend project exploring microservices-oriented architecture and service
+                            design. Structured the extensive codebase around modular, independently organized components
+                            for high scalability.
+                        </p>
+
+                        <div class="flex gap-6 items-center">
+                            <a href="https://github.com/mandarsalunkhe24/-enterprisegrid-microservices" target="_blank"
+                                class="font-bold text-sm uppercase tracking-wider flex items-center gap-2 hover:gap-3 transition-all hover-underline">
+                                View Source <i class="ph-bold ph-arrow-right"></i>
+                            </a>
+                            <a href="https://github.com/mandarsalunkhe24/-enterprisegrid-microservices" target="_blank"
+                                class="text-gray-500 hover:text-brandDark transition-colors">
+                                <i class="ph-fill ph-github-logo text-3xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <div class="brutal-img">
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop"
+                                alt="Server Architecture"
+                                class="w-full aspect-[4/3] object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other mentions box -->
+            <div
+                class="mt-32 p-8 lg:p-12 border-2 border-brandDark bg-brandAccent shadow-[8px_8px_0px_0px_#111111] reveal">
+                <h3 class="font-display font-black text-3xl mb-4">Cloud, DevOps & Backend Initiatives</h3>
+                <p class="text-lg mb-8 max-w-3xl">Built additional self-directed projects spanning cloud infrastructure,
+                    deployment workflows, and app configuration, strengthening Git-based version control practices.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <i class="ph-fill ph-check-circle text-xl mt-1"></i>
+                        <div><strong>Polaris Command DevOps:</strong> Deployment & infrastructure workflows.</div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="ph-fill ph-check-circle text-xl mt-1"></i>
+                        <div><strong>CargoTrack AWS:</strong> Cloud-oriented project on AWS services.</div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="ph-fill ph-check-circle text-xl mt-1"></i>
+                        <div><strong>Migration Configuration:</strong> DB configuration and migration.</div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="ph-fill ph-check-circle text-xl mt-1"></i>
+                        <div><strong>CareWatch:</strong> Monitoring application use-case prototype.</div>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <a href="https://github.com/mandarsalunkhe24" target="_blank"
+                        class="inline-flex items-center gap-2 font-bold hover-underline">View all on GitHub <i
+                            class="ph-bold ph-arrow-up-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="timeline" class="py-32 bg-white border-t-2 border-brandDark relative">
+        <div class="max-w-[1400px] mx-auto px-6">
+
+            <div class="mb-20 reveal">
+                <h4 class="font-bold text-sm uppercase tracking-[0.3em] text-gray-500 mb-4">Timeline</h4>
+                <h2
+                    class="font-display font-black text-[10vw] lg:text-[4.5rem] leading-[0.95] text-outline uppercase mb-6">
+                    My Engineering<br>Journey
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl">The evolution of practical engineering capability across
+                    programming, system infrastructure, and machine learning.</p>
+            </div>
+
+            <div class="relative pl-10 lg:pl-16 space-y-20">
+                <!-- Vertical rail -->
+                <div class="absolute left-2 lg:left-4 top-2 bottom-2 w-0.5 bg-brandDark/15"></div>
+
+                <!-- 2024 -->
+                <div class="relative reveal">
+                    <span
+                        class="absolute -left-10 lg:-left-16 top-0 w-4 h-4 lg:w-5 lg:h-5 rounded-full bg-brandDark border-2 border-brandDark"></span>
+                    <div
+                        class="flex flex-col md:flex-row md:items-start gap-4 md:gap-10 pb-10 border-b-2 border-brandDark/10">
+                        <h3 class="font-display font-black text-4xl lg:text-6xl text-outline shrink-0 md:w-40">2024</h3>
+                        <div>
+                            <h4 class="font-display font-black text-2xl lg:text-3xl mb-1">Programming & Fundamentals
+                            </h4>
+                            <p class="text-gray-500 font-medium mb-6 uppercase text-xs tracking-widest">First Year
+                                Academic Foundations</p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <p class="font-bold text-xs uppercase tracking-widest text-gray-400 mb-3">
+                                        Programming</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 bg-brandAccent border border-brandDark text-xs font-bold uppercase tracking-wider">C++</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Python</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Java</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-xs uppercase tracking-widest text-gray-400 mb-3">Core
+                                        Concepts</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Data
+                                            Structures</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Algorithms</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">OOP
+                                            Design</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2025 -->
+                <div class="relative reveal delay-100">
+                    <span
+                        class="absolute -left-10 lg:-left-16 top-0 w-4 h-4 lg:w-5 lg:h-5 rounded-full bg-brandDark border-2 border-brandDark"></span>
+                    <div
+                        class="flex flex-col md:flex-row md:items-start gap-4 md:gap-10 pb-10 border-b-2 border-brandDark/10">
+                        <h3 class="font-display font-black text-4xl lg:text-6xl text-outline shrink-0 md:w-40">2025</h3>
+                        <div>
+                            <h4 class="font-display font-black text-2xl lg:text-3xl mb-1">Web Development & Cloud
+                                Systems</h4>
+                            <p class="text-gray-500 font-medium mb-6 uppercase text-xs tracking-widest">Full-Stack
+                                Application & AWS Infrastructure</p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                                <div>
+                                    <p class="font-bold text-xs uppercase tracking-widest text-gray-400 mb-3">Web
+                                        Development</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 bg-brandAccent border border-brandDark text-xs font-bold uppercase tracking-wider">HTML
+                                            / CSS / JS</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">React</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Node.js</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">MongoDB</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-xs uppercase tracking-widest text-gray-400 mb-3">Cloud &
+                                        Engineering</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">AWS</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Docker</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">Linux</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">System
+                                            Design</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-xs uppercase tracking-widest text-gray-400 mb-3">
+                                        Databases</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">SQL</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">DBMS</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border border-brandDark text-xs font-bold uppercase tracking-wider">MongoDB</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2026 -->
+                <div class="relative reveal delay-200">
+                    <span
+                        class="absolute -left-10 lg:-left-16 top-0 w-4 h-4 lg:w-5 lg:h-5 rounded-full bg-brandDark border-2 border-brandDark animate-bounce-small"></span>
+                    <div class="flex flex-col md:flex-row md:items-start gap-4 md:gap-10">
+                        <h3 class="font-display font-black text-4xl lg:text-6xl text-outline shrink-0 md:w-40">2026
+                            <span class="text-brandDark" style="-webkit-text-stroke: 0;">↗</span>
+                        </h3>
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <h4 class="font-display font-black text-2xl lg:text-3xl">AI & Machine Learning
+                                    Specialization</h4>
+                            </div>
+                            <p
+                                class="text-gray-500 font-medium mb-6 uppercase text-xs tracking-widest flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-brandDark inline-block"></span>
+                                Currently Active Focus
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <p class="font-bold text-xs uppercase tracking-widest text-gray-400 mb-3">AI / ML
+                                        Toolkit</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 bg-brandAccent border border-brandDark text-xs font-bold uppercase tracking-wider">NumPy</span>
+                                        <span
+                                            class="px-3 py-1 bg-brandAccent border border-brandDark text-xs font-bold uppercase tracking-wider">Pandas</span>
+                                        <span
+                                            class="px-3 py-1 bg-brandAccent border border-brandDark text-xs font-bold uppercase tracking-wider">Data
+                                            Analysis</span>
+                                        <span
+                                            class="px-3 py-1 bg-brandAccent border border-brandDark text-xs font-bold uppercase tracking-wider">Machine
+                                            Learning</span>
+                                        <span
+                                            class="px-3 py-1 bg-brandAccent border border-brandDark text-xs font-bold uppercase tracking-wider">ML
+                                            Projects</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-xs uppercase tracking-widest text-gray-400 mb-3">Next
+                                        Horizons</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span
+                                            class="px-3 py-1 bg-white border-2 border-dashed border-brandDark text-xs font-bold uppercase tracking-wider">Deep
+                                            Learning</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border-2 border-dashed border-brandDark text-xs font-bold uppercase tracking-wider">Generative
+                                            AI</span>
+                                        <span
+                                            class="px-3 py-1 bg-white border-2 border-dashed border-brandDark text-xs font-bold uppercase tracking-wider">Model
+                                            Deployment</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="roadmap" class="py-24 bg-gray-50 border-t-2 border-brandDark relative">
+        <div class="max-w-[1400px] mx-auto px-6">
+
+            <div class="text-center mb-20 reveal">
+                <h2 class="font-display font-black text-4xl lg:text-5xl text-outline uppercase mb-4">Learning Roadmap
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">My primary direction is full-stack software
+                    development with a growing focus on building intelligent, AI-powered features.</p>
+            </div>
+
+            <!-- Roadmap Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 mb-24">
+
+                <div class="bg-white p-8 border-2 border-brandDark shadow-[6px_6px_0px_0px_#111111] reveal">
+                    <h3 class="font-display font-black text-5xl text-gray-300 mb-4">01</h3>
+                    <h4 class="font-bold text-2xl mb-3">Full-Stack Fundamentals</h4>
+                    <p class="text-gray-600">Deepen React, Next.js, Node.js/Express, and database design across MongoDB,
+                        Firebase, and PostgreSQL.</p>
+                </div>
+
+                <div class="bg-white p-8 border-2 border-brandDark shadow-[6px_6px_0px_0px_#111111] reveal delay-100">
+                    <h3 class="font-display font-black text-5xl text-gray-300 mb-4">02</h3>
+                    <h4 class="font-bold text-2xl mb-3">AI/ML & Data Foundations</h4>
+                    <p class="text-gray-600">Strengthen Python-based ML workflows, data analysis, and Streamlit-based
+                        application building.</p>
+                </div>
+
+                <div class="bg-white p-8 border-2 border-brandDark shadow-[6px_6px_0px_0px_#111111] reveal delay-200">
+                    <h3 class="font-display font-black text-5xl text-brandAccent text-outline mb-4">03</h3>
+                    <h4 class="font-bold text-2xl mb-3">Agentic AI & RAG</h4>
+                    <p class="text-gray-600">Build practical projects with LangChain, LangGraph, and Retrieval-Augmented
+                        Generation pipelines.</p>
+                </div>
+
+                <div class="bg-white p-8 border-2 border-brandDark shadow-[6px_6px_0px_0px_#111111] reveal delay-300">
+                    <h3 class="font-display font-black text-5xl text-gray-300 mb-4">04</h3>
+                    <h4 class="font-bold text-2xl mb-3">Cloud & Deployment</h4>
+                    <p class="text-gray-600">AWS (EC2), Nginx, PM2, and production-oriented deployment for full-stack
+                        and AI-powered applications.</p>
+                </div>
+
+            </div>
+
+        </div> <!-- Close max-w container to allow full bleed for marquee -->
+
+        <!-- Skills block (Full Width Infinite Marquee) -->
+        <div id="skills"
+            class="pt-16 lg:pt-32 pb-16 lg:pb-32 bg-white border-t-2 border-brandDark w-full overflow-hidden reveal">
+            <h3
+                class="font-display font-black text-4xl lg:text-6xl uppercase mb-16 text-center text-outline tracking-tight">
+                Technical Skills</h3>
+
+            <!-- Marquee Rows Container -->
+            <div
+                class="flex flex-col gap-6 lg:gap-10 font-display font-black text-[2.5rem] lg:text-7xl uppercase select-none pointer-events-none">
+
+                <!-- Row 1 -->
+                <div class="marquee-wrapper">
+                    <div class="marquee-content flex gap-8 lg:gap-16 items-center">
+                        <!-- Group 1 -->
+                        <div class="flex gap-8 lg:gap-16 items-center px-4 lg:px-8">
+                            <span class="text-brandDark">React</span>
+                            <span class="text-outline-light">Next.js</span>
+                            <span class="text-brandDark">Python</span>
+                            <span class="text-outline-light">JavaScript</span>
+                            <span class="text-brandDark">HTML</span>
+                            <span class="text-outline-light">CSS</span>
+                            <span class="text-brandDark">TailwindCSS</span>
+                        </div>
+                        <!-- Group 2 (Duplicate) -->
+                        <div class="flex gap-8 lg:gap-16 items-center px-4 lg:px-8">
+                            <span class="text-brandDark">React</span>
+                            <span class="text-outline-light">Next.js</span>
+                            <span class="text-brandDark">Python</span>
+                            <span class="text-outline-light">JavaScript</span>
+                            <span class="text-brandDark">HTML</span>
+                            <span class="text-outline-light">CSS</span>
+                            <span class="text-brandDark">TailwindCSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2 (Reverse) -->
+                <div class="marquee-wrapper">
+                    <div class="marquee-content reverse flex gap-8 lg:gap-16 items-center">
+                        <!-- Group 1 -->
+                        <div class="flex gap-8 lg:gap-16 items-center px-4 lg:px-8">
+                            <span class="text-outline-light">MongoDB</span>
+                            <span class="text-brandDark">Firebase</span>
+                            <span class="text-outline-light">PostgreSQL</span>
+                            <span class="text-brandDark">Node.js</span>
+                            <span class="text-outline-light">Express.js</span>
+                            <span class="text-brandDark">Figma</span>
+                        </div>
+                        <!-- Group 2 (Duplicate) -->
+                        <div class="flex gap-8 lg:gap-16 items-center px-4 lg:px-8">
+                            <span class="text-outline-light">MongoDB</span>
+                            <span class="text-brandDark">Firebase</span>
+                            <span class="text-outline-light">PostgreSQL</span>
+                            <span class="text-brandDark">Node.js</span>
+                            <span class="text-outline-light">Express.js</span>
+                            <span class="text-brandDark">Figma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="marquee-wrapper">
+                    <div class="marquee-content flex gap-8 lg:gap-16 items-center">
+                        <!-- Group 1 -->
+                        <div class="flex gap-8 lg:gap-16 items-center px-4 lg:px-8">
+                            <span class="text-brandDark">AI/ML</span>
+                            <span class="text-outline-light">LangChain</span>
+                            <span class="text-brandDark">Agentic AI</span>
+                            <span class="text-outline-light">LangGraph</span>
+                            <span class="text-brandDark">Streamlit</span>
+                            <span class="text-outline-light">RAG</span>
+                        </div>
+                        <!-- Group 2 (Duplicate) -->
+                        <div class="flex gap-8 lg:gap-16 items-center px-4 lg:px-8">
+                            <span class="text-brandDark">AI/ML</span>
+                            <span class="text-outline-light">LangChain</span>
+                            <span class="text-brandDark">Agentic AI</span>
+                            <span class="text-outline-light">LangGraph</span>
+                            <span class="text-brandDark">Streamlit</span>
+                            <span class="text-outline-light">RAG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 4 (Reverse) -->
+                <div class="marquee-wrapper">
+                    <div class="marquee-content reverse flex gap-8 lg:gap-16 items-center">
+                        <!-- Group 1 -->
+                        <div class="flex gap-8 lg:gap-16 items-center px-4 lg:px-8">
+                            <span class="text-outline-light">AWS EC2</span>
+                            <span class="text-brandDark">Nginx</span>
+                            <span class="text-outline-light">Git</span>
+                            <span class="text-brandDark">GitHub</span>
+                            <span class="text-outline-light">PM2</span>
+                            <span class="text-brandDark">DevOps</span>
+                        </div>
+                        <!-- Group 2 (Duplicate) -->
+                        <div class="flex gap-8 lg:gap-16 items-center px-4 lg:px-8">
+                            <span class="text-outline-light">AWS EC2</span>
+                            <span class="text-brandDark">Nginx</span>
+                            <span class="text-outline-light">Git</span>
+                            <span class="text-brandDark">GitHub</span>
+                            <span class="text-outline-light">PM2</span>
+                            <span class="text-brandDark">DevOps</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="bg-brandDark text-brandLight py-24 relative overflow-hidden reveal">
+        <!-- Giant background text -->
+        <div class="absolute inset-0 opacity-5 flex items-center justify-center pointer-events-none overflow-hidden">
+            <h1 class="font-display font-black text-[25vw] leading-none whitespace-nowrap text-transparent"
+                style="-webkit-text-stroke: 2px white;">
+                HIRE ME HIRE ME
+            </h1>
+        </div>
+
+        <div class="max-w-[1400px] mx-auto px-6 relative z-10 flex flex-col items-center text-center">
+            <h2 class="font-display font-black text-5xl lg:text-7xl mb-6">Let's connect.</h2>
+            <p class="text-gray-400 mb-12 max-w-xl text-lg">Looking for a software development internship to contribute
+                to and learn from real-world engineering teams.</p>
+
+            <div class="flex flex-col sm:flex-row gap-6 mb-20 w-full sm:w-auto">
+                <a href="mailto:salunkhemandar2424@gmail.com"
+                    class="brutal-btn w-full sm:w-auto px-10 py-5 font-bold uppercase tracking-widest text-center flex items-center justify-center gap-3">
+                    <i class="ph-bold ph-envelope-simple text-xl"></i> Email Me
+                </a>
+                <a href="tel:+918657587020"
+                    class="border-2 border-white bg-transparent text-white px-10 py-5 font-bold uppercase tracking-widest hover:bg-white hover:text-brandDark transition-colors text-center flex items-center justify-center gap-3">
+                    <i class="ph-bold ph-phone text-xl"></i> +91 86575 87020
+                </a>
+            </div>
+
+            <div
+                class="w-full border-t border-gray-800 pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-left flex flex-col items-center md:items-start">
+                    <p class="font-display font-black text-2xl tracking-wider">Mandar Salunkhe.</p>
+                    <p class="text-gray-500 text-sm mt-1">B.Tech CSE @ ITM Skills University</p>
+                </div>
+
+                <div class="flex space-x-8">
+                    <a href="https://github.com/mandarsalunkhe24" target="_blank"
+                        class="text-gray-400 hover:text-white transition-colors transform hover:scale-110">
+                        <i class="ph-fill ph-github-logo text-4xl"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/mandar-salunkhe-bb3b12252/" target="_blank"
+                        class="text-gray-400 hover:text-white transition-colors transform hover:scale-110">
+                        <i class="ph-fill ph-linkedin-logo text-4xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle logic
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('.mobile-link');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                menu.classList.toggle('flex');
+            });
+
+            // Close menu on link click
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    menu.classList.remove('flex');
+                });
+            });
+
+            // Navbar scroll background logic for desktop split screen
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-white', 'shadow-md');
+                    navbar.classList.remove('lg:bg-transparent', 'lg:border-none');
+                } else {
+                    navbar.classList.remove('bg-white', 'shadow-md');
+                    navbar.classList.add('lg:bg-transparent', 'lg:border-none');
+                }
+            });
+
+            // Scroll Reveal Animation Logic
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.12 // Trigger when 12% is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Run only once
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+
+</html>
